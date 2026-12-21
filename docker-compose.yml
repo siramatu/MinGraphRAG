@@ -1,0 +1,17 @@
+# MinGraphRAG 専用の Neo4j。ローカル（127.0.0.1）にのみ公開する。
+#   起動: docker compose up -d     停止: docker compose down     データごと削除: docker compose down -v
+services:
+  neo4j:
+    image: neo4j:5.26
+    container_name: mingraphrag-neo4j
+    ports:
+      - "127.0.0.1:7478:7474"   # ブラウザ UI  http://localhost:7478
+      - "127.0.0.1:7692:7687"   # bolt
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-mingraphrag}
+    volumes:
+      - mingraphrag-neo4j-data:/data
+    restart: unless-stopped
+
+volumes:
+  mingraphrag-neo4j-data:
